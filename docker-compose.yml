@@ -1,0 +1,40 @@
+version: '3.8'
+
+# ==============================================================================
+# VaaniTrace — One-Command Docker Compose Evaluation Stack
+# Run: docker compose up --build
+# Access: http://localhost:3000
+# ==============================================================================
+
+services:
+  vaanitrace:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vaanitrace-app
+    ports:
+      - "3000:3000"
+      - "8000:3000"
+    environment:
+      - PORT=3000
+      - HOST=0.0.0.0
+      - APP_ENV=production
+      - GNANI_API_KEY=
+      - GNANI_BASE_URL=https://api.vachana.ai
+      - GNANI_STT_MODEL=prisma-v2.5
+      - GNANI_TTS_MODEL=timbre-v2.5
+      - DATABASE_URL=sqlite:///./data/vaanitrace.db
+      - ALLOWED_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,http://localhost:8000,http://127.0.0.1:8000
+    volumes:
+      - vaanitrace_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+volumes:
+  vaanitrace_data:
+    driver: local

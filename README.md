@@ -328,6 +328,26 @@ vercel --prod
 
 ## 💻 Local Quickstart
 
+## 🚀 One-Command Docker Evaluation Stack (Round 2)
+
+VaaniTrace complies with all hackathon evaluation criteria. Evaluators can start and verify the entire application with a single command without configuring any secret keys:
+
+```bash
+# Clone the repository
+git clone https://github.com/P-mohith230/VaaniTrace.git
+cd VaaniTrace
+
+# Start the complete application via Docker Compose
+docker compose up --build
+```
+
+- **Evaluator Access Port:** Open **`http://localhost:3000`** (or `http://localhost:8000`) in your browser.
+- **Zero Secrets Required:** The application starts immediately without any `.env` file or secret API keys. Demo audio samples, interactive DAG knowledge graphs, evidentiary tables, Tally exports, and forensic dispute simulations are pre-loaded and testable out-of-the-box.
+- **Pitch Deck (PDF & PPTX):** [`VaaniTrace_Pitch_Deck.pdf`](VaaniTrace_Pitch_Deck.pdf) (10-Slide Deck, < 10 MB) & [`VaaniTrace_Pitch_Deck.pptx`](VaaniTrace_Pitch_Deck.pptx).
+- **Demo Script:** [`DEMO_VIDEO_SCRIPT.md`](DEMO_VIDEO_SCRIPT.md) (Exact 3-Minute YouTube walkthrough).
+
+---
+
 ### Prerequisites
 - Python 3.10+ (Recommended: Python 3.11 or 3.12)
 - Node.js 18+ and npm
